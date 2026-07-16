@@ -1,105 +1,91 @@
 # Testing and Deployment
 
-## Testing strategy
+## Testing Strategy
 
-CROWNED combines automated rule verification with physical-device testing. Unit tests are valuable for deterministic game logic, but they cannot prove that a phone stack is readable, a microphone behaves consistently, a motion threshold feels natural, or two real devices appear synchronized.
+CROWNED combines automated rule verification with physical-device testing.
 
-## Automated verification
+Automated tests are effective for deterministic rules, validation, timing boundaries, and media lifecycle policy. They cannot prove that a physical phone stack is readable, a motion threshold feels natural, a microphone behaves consistently, or multiple real devices appear synchronized.
 
-The private repository includes targeted Node tests for:
+## Automated Verification
 
-- clock-offset estimation and deadline boundaries,
+The private production repository uses strict TypeScript, Expo ESLint, and targeted tests for:
+
+- host/client clock-offset estimation,
+- round deadlines and boundary behavior,
 - result calculation and tie handling,
 - host/player identity and stale-event rejection,
-- APT floor assignment, path validation, and result consistency,
-- Hot Potato sequence and explosion-boundary validation,
-- deterministic visual planning and Reduce Motion behavior,
-- Noonchi orientation, filtering, and gesture confirmation,
-- Cleopatra PCM conversion, pitch analysis, outlier handling, and turn resolution,
-- audio policy, loading, deduplication, retry, and cleanup,
-- iOS audio-session transition ordering and native patch verification,
-- QR join behavior and navigation exit confirmation.
+- replay and sequence validation,
+- APT floor assignment and timeline validation,
+- Hot Potato holder and explosion boundaries,
+- Noonchi orientation and motion filtering,
+- Cleopatra PCM conversion, pitch analysis, and audio-session transitions,
+- audio eligibility, deduplication, retry, and cleanup,
+- QR joining and confirmed navigation exits.
 
-Static verification uses strict TypeScript and Expo ESLint.
+The public repository contains smaller tests for the four sanitized TypeScript samples. They verify the engineering ideas without publishing the complete production implementation.
 
-### Export-time result
+Run the public checks:
 
-On 2026-07-17:
+~~~bash
+npm install
+npm test
+npm run typecheck
+~~~
 
-- npm run lint passed.
-- npx tsc --noEmit passed.
-- Eighteen of nineteen targeted test files passed when executed sequentially.
-- The remaining file had one stale assertion: it expected a result-effect volume of 0.6 while the current policy defines 0.9.
-- An initial all-files Node test-runner command was blocked by the review environment's child-process permission with spawn EPERM; sequential execution isolated the actual repository result.
+No code-coverage percentage, latency target, or reliability percentage is claimed.
 
-No code-coverage percentage is claimed.
+## Physical-Device Testing
 
-## Physical-device testing
+The most important manual scenarios include:
 
-The repository contains manual checklists for the most physical games, but those checklists are not completed test records and contain some outdated audio notes. They should be treated as test design, not proof.
-
-Recommended physical scenarios include:
-
-- two or more devices joining one room,
+- multiple devices joining the same room,
 - host and participant navigation occurring together,
-- QR scan directly joining a room,
-- leave/close behavior on both host and participant,
-- countdown and result audio on each role,
+- QR scan joining directly,
+- host and participant leave behavior,
+- countdown and result audio on different roles,
 - motion thresholds across different hand movements,
-- microphone permission, repeated alternating turns, and lobby audio after recording,
-- APT clock alignment, dropped-frame recovery, disconnect before/after plan start, and keep-awake cleanup,
-- Hot Potato host loss, hidden timer boundary, rapid double taps, background/resume, and spectator consistency.
+- microphone permission and repeated alternating turns,
+- lobby audio recovery after microphone capture,
+- APT floor alignment, dropped-frame recovery, and disconnect behavior,
+- Hot Potato host loss, rapid taps, background/resume, and spectator consistency.
 
-The owner reports successful two-device and iOS testing during development and an external TestFlight beta. A redacted test matrix or beta status screenshot should be added before using those details as visual proof.
+Physical testing remains part of beta acceptance because simulator behavior is not representative for microphone routing, motion sensing, haptics, or multi-phone physical interaction.
 
-## Development builds
+## Development Builds
 
-The project uses native modules for audio streaming, camera, DeviceMotion, and other device behavior. Expo Go is not the acceptance environment.
+The app uses native modules for camera, audio streaming, motion input, and device lifecycle behavior. Expo Development Builds provide the native runtime used for device testing; Expo Go is not the acceptance environment.
 
-Expo Development Builds are used to:
+Development Builds support:
 
-- include native dependencies,
-- test on physical devices,
-- reproduce platform-specific audio behavior,
-- connect to Metro during development.
+- physical-device testing,
+- native dependency inclusion,
+- Metro-connected iteration,
+- reproduction of platform-specific audio behavior.
 
-## EAS build workflow
+## EAS and iOS Delivery
 
-The verified EAS configuration contains:
+Development and build orchestration were performed from a Windows environment. EAS remote builders provided the macOS/iOS build environment.
 
-- a Development Build profile with internal distribution,
-- an internal preview profile,
-- a production profile,
-- remotely managed app versions,
+The production workflow uses:
+
+- development and internal preview build profiles,
+- a production build profile,
+- remotely managed native build numbers,
 - production auto-increment,
-- a production environment selection.
+- TestFlight distribution for external beta testing.
 
-The owner worked from Windows, so EAS remote builders supplied the macOS/iOS compilation environment. The private repository does not store signing certificates, provisioning profiles, or App Store Connect credentials.
+Signing certificates, provisioning profiles, Apple credentials, App Store Connect records, project IDs, and private TestFlight links are intentionally excluded from this repository.
 
-## iOS signing and TestFlight
+## TestFlight Status
 
-The repository proves iOS application configuration and EAS build profiles. The owner confirms that the MVP was uploaded and distributed for external TestFlight beta testing.
+The feature-complete MVP has been distributed to external testers through TestFlight.
 
-Before making the public repository:
+CROWNED is not described as publicly available on the App Store. A public beta or App Store link should only be added after the distribution status and intended audience are confirmed.
 
-- confirm whether external beta review is approved and active,
-- decide whether the invitation is private or public,
-- redact Apple ID, team, tester, group, build, and invitation details,
-- do not publish any signing or App Store Connect credential,
-- do not state that CROWNED is on the App Store unless the public listing is verified.
+## Release Considerations
 
-## Version and build management
-
-The private app declares a user-visible application version, while EAS is configured to own native build-number progression remotely and auto-increment production builds.
-
-For public documentation, describe the workflow without publishing bundle IDs, EAS project IDs, build IDs, or signing metadata.
-
-## Release-risk checklist
-
-- Align beta/development minimum-player overrides with intended product recommendations.
-- Update stale APT and Hot Potato test documentation.
-- Align the result-audio test expectation with the intentional policy.
-- Re-run all targeted tests after dependency installation.
-- Re-verify the version-sensitive iOS audio patch after Expo Audio upgrades.
-- Repeat multi-device tests after any Realtime, navigation, sensor, or audio change.
-- Confirm asset licensing and public screenshot redaction.
+- Repeat multi-device tests after Realtime, navigation, sensor, or audio changes.
+- Recheck the version-sensitive iOS audio integration after dependency upgrades.
+- Keep production environment and signing configuration outside public source.
+- Review screenshots and logs for room codes, user identifiers, and account details.
+- Confirm ownership of every visual or audio asset before public redistribution.

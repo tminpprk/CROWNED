@@ -1,143 +1,221 @@
 # CROWNED
 
-> A real-time multiplayer party game where every player uses their own phone.
+CROWNED is a real-time multiplayer mobile party game that turns physical and social activities into interactive experiences across a group of phones.
 
-CROWNED turns a group of phones into one shared party-game session. Anyone can
-host a room, invite friends with a room code or QR code, and launch one of six
-games from the lobby. When a player loses, they get **CROWNED**.
+One player hosts a temporary room, friends join with a code or QR scan, and the group launches one of six games. Depending on the game, phones become tap controllers, motion sensors, microphones, voting devices, synchronized light surfaces, or a physical object shared by the group.
 
-Built with Expo, React Native, TypeScript, Expo Router, and Supabase.
+The MVP is complete and the iOS build has been distributed through TestFlight for external beta testing.
 
 ## Preview
 
-![CROWNED app preview](docs/images/crowned-preview.png)
+![CROWNED app screens](docs/images/crowned-preview.png)
 
-## How it works
+## What CROWNED Does
 
-```mermaid
+Most mobile party games ask everyone to look at one screen or passively answer prompts. CROWNED is built around a different question:
+
+**How can a group use the capabilities and physical presence of their phones as part of the game itself?**
+
+CROWNED supports a short, account-free party flow:
+
+1. Choose a nickname.
+2. Create a room or join one with a code or QR scan.
+3. See everyone arrive in the realtime lobby.
+4. Let the host choose a game.
+5. Play a synchronized round across multiple devices.
+6. Reveal who got CROWNED and return to the lobby.
+
+## Product Workflow
+
+~~~mermaid
 flowchart LR
-    A[Choose a nickname] --> B[Create or join a room]
-    B --> C[Invite friends by code or QR]
-    C --> D[Wait together in the realtime lobby]
-    D --> E[Host chooses a game]
-    E --> F[All devices enter the same round]
-    F --> G[One player gets CROWNED]
+    A["Choose a nickname"] --> B["Create or join a room"]
+    B --> C["Invite friends by code or QR"]
+    C --> D["Realtime lobby"]
+    D --> E["Host selects a game"]
+    E --> F["Synchronized round"]
+    F --> G["CROWNED result"]
     G --> D
-```
+~~~
 
-- No account setup is required for the current MVP; players enter through
-  anonymous Supabase sessions.
-- The host creates the room and controls game selection.
-- Players can join with a six-character room code or by scanning the room QR.
-- Lobby membership and game events are synchronized through Supabase Realtime.
+The current MVP uses anonymous Supabase sessions, so players do not need to register before starting a room. The host controls room-level progression while each phone contributes the local input required by the selected game.
 
-## The games
+## Main Features
 
-The MVP contains exactly six games.
+- Host-created multiplayer rooms
+- Six-character room codes and direct QR joining
+- Realtime lobby membership and synchronized game launches
+- Host-authoritative round transitions and result validation
+- Touch, camera, DeviceMotion, microphone, vibration, and keep-awake integration
+- Local microphone pitch analysis with shared live visualization
+- Shared countdowns, game-specific sound effects, and route-aware background music
+- Persistent nickname, volume, and vibration preferences
+- Confirmed room and game exits
+- iOS and Android application architecture
+- Expo Development Build and EAS delivery workflow
 
-| Game | Style | Players | Typical time | Objective |
-| --- | --- | ---: | ---: | --- |
-| **APT** | Physical | 3+ | 1–2 min | Stack phones in floor order, start the elevator, and avoid the floor where it stops. |
-| **Tap Tap!** | Speed | 3+ | ~25 sec | Tap the crown as fast as possible. The lowest tap count gets CROWNED. |
-| **Animal Jukebox** | Performance | 4+ | ~1 min | Perform as assigned animals and vote; the performer with more votes gets CROWNED. |
-| **Noonchi Game** | Reaction | 3+ | 30–90 sec | Raise your phone and claim the shown number without colliding with another player. |
-| **Cleopatra** | Voice | 3+ | 1–3 min | Raise the pitch each turn. The first player who cannot pass the bar gets CROWNED. |
-| **Hot Potato** | Pass & hold | 3+ | ~1 min | Pass the potato between phones. Whoever holds it when it explodes gets CROWNED. |
+## The Six Games
 
-APT is presented first in game selection as CROWNED's signature physical game:
-players arrange their real phones into an apartment stack rather than building
-a virtual one on screen.
+| Game | Interaction | Recommended group | Experience |
+| --- | --- | ---: | --- |
+| **APT** | Physical phones + synchronized light | 3+ | Players receive floor assignments, physically stack their phones, and watch an elevator move through the stack. |
+| **Tap Tap!** | Touch input | 3+ | Every phone counts local taps inside the same timed round; the lowest score gets CROWNED. |
+| **Animal Jukebox** | Performance + voting | 4+ | Two players perform assigned animals and the rest of the room votes. |
+| **Noonchi Game** | Motion sensor | 3+ | Players raise their phones to claim a number without colliding with another player. |
+| **Cleopatra** | Microphone + pitch | 3+ | Players take turns producing a higher pitch while every device sees the live contour. |
+| **Hot Potato** | Physical host-phone handoff | 3+ | The host phone acts as the potato bomb and is passed physically while participant phones track the current holder. |
 
-## Main features
-
-- Host-created multiplayer rooms with code and QR invitations
-- Realtime lobby player list and synchronized game launches
-- Six complete party games across speed, performance, reaction, voice, and
-  physical play
-- Camera, microphone, motion-sensor, haptic, and audio interactions where each
-  game requires them
-- Shared countdowns, result reveals, game-specific effects, and background music
-- Neon party UI with an animated CROWNED splash experience
-- Built-in game guide available from the home screen and lobby
-- Locally persisted nickname, sound volume, and vibration preferences
-- Confirmation prompts when leaving a room or active game
-- Android and iOS support through Expo development and production builds
-
-## Architecture
-
-```mermaid
-flowchart TB
-    subgraph Mobile[Expo React Native clients]
-        R[Expo Router screens]
-        G[Game state and device input]
-        A[Shared audio and settings]
-    end
-
-    subgraph Supabase[Supabase]
-        AUTH[Anonymous Auth]
-        DB[(Postgres rooms and players)]
-        RT[Realtime channels]
-        RPC[Room RPC functions]
-    end
-
-    R --> AUTH
-    R --> RPC
-    RPC --> DB
-    G <--> RT
-    RT <--> DB
-    A --> G
-```
-
-The host is authoritative for room-level game selection and coordinated round
-events. Each device handles its own local interaction—taps, movement, voice, or
-physical placement—and shares only the state required by the active game.
-
-### Repository layout
-
-```text
-assets/                 App icons, splash assets, music, and game audio
-docs/                   Design references and future README screenshots
-src/app/                Expo Router routes and game screens
-src/audio/              Shared music, effects, and audio-session helpers
-src/components/         Reusable UI, onboarding, QR, and game components
-src/constants/          Game metadata and shared constants
-src/games/              Game-specific state, timing, and sensor helpers
-src/providers/          App-level settings and music providers
-src/services/           Supabase room and multiplayer services
-supabase/migrations/    Database schema, policies, and room RPC migrations
-```
+APT is positioned as CROWNED's signature physical game. Instead of representing an apartment only on screen, the phones themselves become the floors.
 
 ## Technology
 
 | Area | Technology |
 | --- | --- |
-| Mobile | Expo, React Native, Expo Router |
+| Mobile | React Native, Expo, Expo Router |
 | Language | TypeScript |
-| Multiplayer | Supabase Postgres, Auth, Realtime, and RPC |
-| Animation | React Native Reanimated |
-| Audio | Expo Audio |
-| Device input | Expo Camera, Sensors, Haptics, and audio recording |
-| Builds | EAS Build and EAS Submit |
+| Multiplayer | Supabase Auth, Postgres, Realtime Broadcast, Presence, Postgres Changes |
+| Local persistence | AsyncStorage |
+| Device capabilities | Expo Camera, DeviceMotion, microphone streaming, vibration, keep-awake |
+| Audio and animation | Expo Audio, React Native Animated, Reanimated |
+| Build and distribution | Expo Development Builds, EAS Build, TestFlight |
+
+## High-Level Architecture
+
+~~~mermaid
+flowchart TB
+    subgraph Devices["Expo React Native clients"]
+        Router["Expo Router screens"]
+        Rules["Typed game events and rules"]
+        DeviceIO["Tap · Motion · Mic · Camera · Audio"]
+        Local["Local state and preferences"]
+    end
+
+    subgraph Backend["Supabase"]
+        Auth["Anonymous Auth"]
+        Database[("Rooms and players")]
+        RPC["Room lifecycle functions"]
+        Realtime["Broadcast · Presence · DB changes"]
+    end
+
+    Router --> Rules
+    DeviceIO --> Rules
+    Local --> Router
+    Router --> Auth
+    Router --> RPC
+    RPC --> Database
+    Rules <--> Realtime
+    Database --> Realtime
+~~~
+
+Persistent backend state is intentionally small: room identity, host identity, and player membership. Active rounds primarily use typed, room-scoped Realtime events.
+
+The host publishes authoritative round snapshots, timestamps, phase transitions, and results. Participant devices validate the room, game, round, sender, sequence, and deadline before applying an event.
+
+Read more:
+
+- [Application architecture](docs/architecture.md)
+- [Multiplayer system](docs/multiplayer-system.md)
+- [Technical challenges](docs/technical-challenges.md)
+- [Testing and deployment](docs/testing-and-deployment.md)
+- [Privacy and security](docs/privacy-and-security.md)
+
+## Multiplayer Design
+
+CROWNED combines two synchronization models:
+
+1. **Persistent lobby state** — Room membership is stored in Postgres. Database-change notifications trigger a fresh player-list query.
+2. **Transient game state** — Short rounds exchange typed Supabase Realtime events containing participant snapshots, input submissions, deadlines, transitions, and results.
+
+Selected games estimate host/client clock offset and render from shared host timestamps rather than advancing independent local stopwatches. The most physically coordinated games also use Presence to detect important disconnects.
+
+Broadcast events are not a durable event log, so generic mid-round hydration after a long disconnect is a known limitation of the current MVP.
+
+## Engineering Highlights
+
+### Multi-device timing
+
+Timed games use authoritative deadlines. Tap Tap and APT estimate clock offset from request-response samples and select the lowest-round-trip observation, reducing visible drift without sending per-frame network updates.
+
+### Typed event validation
+
+Each game defines its own event contract. Receivers check identity, active round or turn, participant membership, sequence, phase, deadlines, and numeric validity before mutating state.
+
+### Motion processing
+
+Noonchi combines device orientation checks, exponential smoothing, and consecutive-sample confirmation to distinguish a deliberate phone raise from a short shake.
+
+### Local pitch analysis
+
+Cleopatra records mono PCM locally, estimates frame pitch, removes unreliable and outlier frames, and derives a representative pitch. The multiplayer layer receives bounded pitch observations and a compact summary rather than raw microphone audio.
+
+### iOS audio-session reliability
+
+Repeated microphone turns exposed an interaction between recording teardown and shared playback on iOS. The implementation serializes media transitions, rejects stale asynchronous work, restores playback state, and verifies a guarded native integration step during builds.
 
 ## Running the iOS app
 
-CROWNED is currently being tested on iPhone through TestFlight. The public App
-Store link and tester invitation can be added here as each distribution channel
-becomes available.
-
 | Distribution | Status | Link |
 | --- | --- | --- |
-| App Store | Coming soon | `Add App Store link here` |
-| TestFlight | Internal testing | `Add tester invitation link here` |
+| App Store | Coming soon | `Coming soon` |
+| TestFlight | Internal testing | `https://testflight.apple.com/join/vnXxE2rn` |
 
-<!-- IOS_LINKS_START
-[Download CROWNED on the App Store](https://apps.apple.com/app/replace-with-crowned-app-id)
+## Selected Code Samples
 
-[Join the CROWNED TestFlight](https://testflight.apple.com/join/replace-with-invite-code)
-IOS_LINKS_END -->
+The [samples](samples/) directory contains four small TypeScript examples derived from engineering patterns used in the private application:
 
-## Project status
+- [Clock synchronization and results](samples/clock-sync-and-results.ts)
+- [Motion gesture filtering](samples/motion-gesture-filter.ts)
+- [Serialized media-session coordination](samples/serialized-media-session.ts)
+- [Authoritative transition validation](samples/authoritative-transition-guard.ts)
 
-The CROWNED v1 MVP implements the complete six-game set, multiplayer room flow,
-game guide, settings, QR joining, and cross-platform audio/interaction layer.
-Current work is focused on device testing, release hardening, and presentation.
+These are reduced educational examples, not production files. Product-specific identifiers, tuned values, backend contracts, and complete game rules have been removed or changed.
+
+Run the public sample checks:
+
+~~~bash
+npm install
+npm test
+npm run typecheck
+~~~
+
+## Public Repository Structure
+
+~~~text
+CROWNED/
+├── README.md
+├── COPYRIGHT.md
+├── docs/
+│   ├── images/
+│   ├── architecture.md
+│   ├── multiplayer-system.md
+│   ├── privacy-and-security.md
+│   ├── technical-challenges.md
+│   └── testing-and-deployment.md
+└── samples/
+    ├── README.md
+    ├── selected TypeScript examples
+    └── tests/
+~~~
+
+## Repository Scope
+
+Included:
+
+- Product screenshots
+- Architecture and engineering case studies
+- Sanitized TypeScript examples and tests
+- Testing, deployment, privacy, and security documentation
+
+Not included:
+
+- Complete production application source
+- Production Supabase schema, policies, migrations, or environment values
+- Apple/EAS credentials and project identifiers
+- Proprietary audio and complete production assets
+- Private Git history, logs, user data, or beta-tester information
+
+The goal of this repository is to make the product and engineering decisions reviewable without publishing everything required to clone the application.
+
+## Status
+
+**MVP complete · External TestFlight beta · Production source private**

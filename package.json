@@ -1,0 +1,15 @@
+{
+  "name": "crowned-showcase",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Public product and engineering case study for CROWNED.",
+  "scripts": {
+    "test": "node --experimental-strip-types samples/tests/run.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3"
+  }
+}

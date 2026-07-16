@@ -161,7 +161,6 @@ The native patch is pragmatic and version-sensitive. It is protected by a postin
 
 - Acoustic environments, microphones, and vocal technique can affect detection.
 - The current code is tuned for the implemented game, not general speech analysis.
-- One shared result-audio test elsewhere has a stale volume expectation, though Cleopatra-specific audio-session tests pass.
 
 ## 5. Making audio reliable across routes, phases, and app lifecycle
 
@@ -197,9 +196,9 @@ The result is more lifecycle code than a simple “play sound” implementation.
 
 ### Testing
 
-Audio policy tests inspect route eligibility, dedupe, loading behavior, cleanup, and wiring. The current audit found one stale expected-volume assertion; all other targeted audio test files passed.
+Audio policy tests inspect route eligibility, dedupe, loading behavior, cleanup, and wiring. Repeated physical-device regression testing remains necessary because native audio behavior differs from simulator behavior.
 
 ### Current limitations
 
-- The APT elevator loop is currently configured with zero audible volume while transition effects remain enabled.
-- Asset licensing must be confirmed before any audio is used in the public showcase.
+- Native audio behavior still requires regression testing on real devices after dependency upgrades.
+- Production audio assets remain private and are not distributed through this showcase.

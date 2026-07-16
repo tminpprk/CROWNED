@@ -63,3 +63,15 @@ The examples intentionally omit:
 - complete replay and reconnect behavior
 
 They are provided to support technical discussion, not to recreate the application.
+
+## Validation
+
+The examples have focused Node tests and strict TypeScript checks:
+
+~~~bash
+npm install
+npm run check
+~~~
+
+The tests cover accepted and rejected multiplayer transitions, deterministic
+ranking, noisy-motion filtering, and serialized media-session cleanup.

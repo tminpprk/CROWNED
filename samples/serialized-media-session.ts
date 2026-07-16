@@ -21,9 +21,12 @@ export class SerializedMediaSession {
   private disposed = false;
   private generation = 0;
   private interactionId: string | null = null;
+  private readonly operations: MediaOperations;
   private queue: Promise<void> = Promise.resolve();
 
-  constructor(private readonly operations: MediaOperations) {}
+  constructor(operations: MediaOperations) {
+    this.operations = operations;
+  }
 
   begin(interactionId: string): number | null {
     if (this.disposed) return null;

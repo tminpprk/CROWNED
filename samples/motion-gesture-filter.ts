@@ -26,10 +26,13 @@ const DEFAULT_CONFIG: MotionFilterConfig = {
 
 export class MotionGestureFilter {
   private confirmationCount = 0;
+  private readonly config: MotionFilterConfig;
   private latched = false;
   private smoothedAcceleration = 0;
 
-  constructor(private readonly config = DEFAULT_CONFIG) {}
+  constructor(config = DEFAULT_CONFIG) {
+    this.config = config;
+  }
 
   push(sample: MotionSample): boolean {
     if (this.latched) return false;

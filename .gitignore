@@ -1,0 +1,58 @@
+# Dependencies and generated output
+node_modules/
+coverage/
+dist/
+build/
+*.tsbuildinfo
+*.log
+
+# Local editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.expo/
+.codex/
+.agents/
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.jks
+*.mobileprovision
+credentials.json
+GoogleService-Info.plist
+google-services.json
+
+# Production application and infrastructure boundaries
+src/
+supabase/
+android/
+ios/
+app.json
+eas.json
+assets/audio/
+*.wav
+*.mp3
+*.m4a
+*.aac
+
+# Raw or private portfolio material
+assets/raw/
+docs/private/
+PRIVATE_*.md
+*ASSESSMENT*.md
+*AUDIT*.md
+RECRUITER_SUMMARY.md
+ASSET_CAPTURE_PLAN.md
+PUBLIC_REPO_STRUCTURE.md
+
+# TestFlight, signing, and unreviewed captures
+testflight-private/
+signing/
+captures/raw/
