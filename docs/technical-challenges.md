@@ -54,7 +54,7 @@ Mobile clients may reconnect, re-render, double-send, or receive delayed events 
 
 - The host is authoritative, but game input still originates on participants.
 - The application uses ephemeral Broadcast rather than a backend state machine for each round.
-- Six games have different input and result contracts.
+- The game catalog contains different input and result contracts.
 
 ### Implemented approach
 
@@ -202,3 +202,49 @@ Audio policy tests inspect route eligibility, dedupe, loading behavior, cleanup,
 
 - Native audio behavior still requires regression testing on real devices after dependency upgrades.
 - Production audio assets remain private and are not distributed through this showcase.
+
+## 6. Combining a native 3D skill game with a physical phone relay
+
+### Context
+
+Boom Cup adds a gesture-driven 3D ball-and-cup interaction to the same room system used by the original six-game MVP. Two physical phones act as persistent cup devices while their logical holders move around a real seating circle.
+
+### Why it was difficult
+
+A responsive 3D throw needs frame-by-frame simulation and immediate touch feedback, while multiplayer correctness needs stable identity, ordered transitions, duplicate protection, and a shared result. Broadcasting physics frames would add latency and unnecessary network state; trusting an unvalidated local success would let stale or duplicated actions corrupt the relay.
+
+### Constraints
+
+- The 3D scene must run on both iOS and Android native builds.
+- Touch handling must remain reliable across the React Native and GL composition boundary.
+- Ball position, velocity, and collision frames should stay device-local.
+- Physical device ownership must not change when the phone is passed.
+- Two near-simultaneous successful shots must not produce an order-dependent false catch.
+
+### Implemented approach
+
+- Render the scene with React Three Fiber's native renderer and Expo GL.
+- Run a reusable Cannon-es world with fixed-step simulation and explicit cleanup.
+- Convert normalized swipe distance and velocity into bounded launch vectors.
+- Detect a descending mouth-plane crossing locally, with constrained mobile-friendly scoring assistance.
+- Send only a typed shot-made intent after a local success.
+- Let the host validate round, cup, physical owner, logical holder, state version, event identity, and shot sequence.
+- Keep Cup A and Cup B bound to their original authenticated devices while advancing logical holders through the circular seat order.
+- Batch valid near-simultaneous successes before resolving catch state.
+
+### Trade-offs
+
+The host validates the multiplayer transition, but the active client still reports the local physics outcome. This is appropriate for a trusted in-person party session, not an anti-cheat competitive service. Tuned physics and scoring values are device-experience decisions and remain private.
+
+### Testing
+
+- Pure tests cover gesture normalization, launch bounds, score-plane crossing, front/rear boundaries, duplicate scoring, and deterministic reset behavior.
+- Controller tests cover world reuse, collision handling, one active shot, timer cancellation, round changes, and disposal.
+- Multiplayer tests cover stable physical ownership, logical handoff, simultaneous success, catch resolution, duplicate events, and disconnect pause behavior.
+- Physical-device testing verifies touch coverage, perceived depth, cup readability, and performance on both platforms.
+
+### Current limitations
+
+- Physics feel still requires real-device tuning across screen sizes and refresh rates.
+- The local-success model assumes trusted players in the same physical room.
+- A richer 3D asset pipeline and automated device-level rendering tests are outside the current release scope.

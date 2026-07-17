@@ -2,9 +2,9 @@
 
 CROWNED is a real-time multiplayer mobile party game that turns physical and social activities into interactive experiences across a group of phones.
 
-One player hosts a temporary room, friends join with a code or QR scan, and the group launches one of six games. Depending on the game, phones become tap controllers, motion sensors, microphones, voting devices, synchronized light surfaces, or a physical object shared by the group.
+One player hosts a temporary room, friends join with a code or QR scan, and the group launches one of seven game experiences. Depending on the game, phones become tap controllers, motion sensors, microphones, voting devices, synchronized light surfaces, 3D skill-game controllers, or a physical object shared by the group.
 
-The MVP is complete and the iOS build has been distributed through TestFlight for external beta testing.
+The original six-game MVP is complete and the iOS build has been distributed through TestFlight for external beta testing. Version 1.1.0 extends that foundation with Boom Cup, a real-time two-phone relay built around a native 3D physics scene.
 
 ## Preview
 
@@ -49,12 +49,15 @@ The current MVP uses anonymous Supabase sessions, so players do not need to regi
 - Touch, camera, DeviceMotion, microphone, vibration, and keep-awake integration
 - Local microphone pitch analysis with shared live visualization
 - Shared countdowns, game-specific sound effects, and route-aware background music
+- A native 3D skill-game scene with gesture-driven ball physics and collision handling
 - Persistent nickname, volume, and vibration preferences
 - Confirmed room and game exits
 - iOS and Android application architecture
 - Expo Development Build and EAS delivery workflow
 
-## The Six Games
+## Game Experiences
+
+The initial MVP shipped with six games. Version 1.1.0 adds Boom Cup as the first post-MVP game expansion.
 
 | Game | Interaction | Recommended group | Experience |
 | --- | --- | ---: | --- |
@@ -64,6 +67,7 @@ The current MVP uses anonymous Supabase sessions, so players do not need to regi
 | **Noonchi Game** | Motion sensor | 3+ | Players raise their phones to claim a number without colliding with another player. |
 | **Cleopatra** | Microphone + pitch | 3+ | Players take turns producing a higher pitch while every device sees the live contour. |
 | **Hot Potato** | Physical host-phone handoff | 3+ | The host phone acts as the potato bomb and is passed physically while participant phones track the current holder. |
+| **Boom Cup** | 3D physics + two-phone relay | 4+ | Two selected phones race around a host-arranged seating circle. Players make a gesture-driven 3D shot, pass the phone to the next person, and try to catch the other cup. |
 
 APT is positioned as CROWNED's signature physical game. Instead of representing an apartment only on screen, the phones themselves become the floors.
 
@@ -77,7 +81,8 @@ APT is positioned as CROWNED's signature physical game. Instead of representing 
 | Local persistence | AsyncStorage |
 | Device capabilities | Expo Camera, DeviceMotion, microphone streaming, vibration, keep-awake |
 | Audio and animation | Expo Audio, React Native Animated, Reanimated |
-| Build and distribution | Expo Development Builds, EAS Build, TestFlight |
+| 3D gameplay | React Three Fiber, Three.js, Cannon-es, Expo GL |
+| Build and distribution | Expo Development Builds, EAS Build, TestFlight, Android App Bundle workflow |
 
 ## High-Level Architecture
 
@@ -152,12 +157,29 @@ Cleopatra records mono PCM locally, estimates frame pitch, removes unreliable an
 
 Repeated microphone turns exposed an interaction between recording teardown and shared playback on iOS. The implementation serializes media transitions, rejects stale asynchronous work, restores playback state, and verifies a guarded native integration step during builds.
 
-## Running the iOS app
+### Local 3D physics with multiplayer authority
+
+Boom Cup keeps high-frequency ball simulation, collision response, and rendering on the active device while the room exchanges only validated gameplay outcomes and canonical holder state. Two stable physical devices represent Cup A and Cup B, but their logical holders move around a host-arranged seating circle. This keeps animation responsive without broadcasting physics frames and lets the host validate shot, handoff, sequence, and catch transitions.
+
+## What's New in Version 1.1.0
+
+- **Boom Cup:** a seventh game experience and the first post-MVP expansion
+- **Real 3D playfield:** native React Three Fiber rendering backed by Cannon-es physics
+- **Physical seating setup:** a randomized circular pass order that the host can rearrange by dragging player cards
+- **Two-phone relay:** the host phone and one selected participant phone act as persistent Cup A and Cup B devices
+- **Authoritative catch resolution:** successful shots advance logical holders; reaching the other cup's holder produces the CROWNED result
+- **Lifecycle-aware audio:** synchronized intro and countdown cues, an active-round music loop, and clean result-phase shutdown
+- **Cross-platform release preparation:** iOS 1.1.0 delivery and the first Google Play production workflow are being prepared
+
+The 3D simulation parameters, tuned scoring values, complete reducer, production assets, and private multiplayer implementation remain outside this public repository.
+
+## App Availability
 
 | Distribution | Status | Link |
 | --- | --- | --- |
 | App Store | Coming soon | `Coming soon` |
-| TestFlight | Internal testing | `https://testflight.apple.com/join/vnXxE2rn` |
+| TestFlight | External beta | `https://testflight.apple.com/join/vnXxE2rn` |
+| Google Play | Release preparation | `Coming soon` |
 
 ## Selected Code Samples
 
@@ -218,4 +240,4 @@ The goal of this repository is to make the product and engineering decisions rev
 
 ## Status
 
-**MVP complete · External TestFlight beta · Production source private**
+**Six-game MVP complete · Boom Cup expansion complete · External TestFlight beta · Production source private**

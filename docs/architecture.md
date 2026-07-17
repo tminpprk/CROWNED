@@ -19,7 +19,7 @@ flowchart TB
         Screens[Room and game screens]
         Providers[Profile · settings · music contexts]
         Rules[Typed game events and pure rule modules]
-        IO[Camera · DeviceMotion · mic · haptics · audio]
+        IO[Camera · DeviceMotion · mic · haptics · audio · 3D physics]
         Storage[AsyncStorage]
     end
 
@@ -58,7 +58,7 @@ Expo Router provides file-based routes for:
 - lobby,
 - game guide, profile, and settings,
 - game selection,
-- six game routes.
+- seven game routes: the original six-game MVP plus the Boom Cup expansion.
 
 The root layout owns first-launch restoration, the animated splash, nickname gating, global settings, application music, status bar behavior, and native-stack configuration.
 
@@ -129,6 +129,25 @@ Some games give a participant a constrained command. For example, the highest AP
 - **Camera:** QR scan resolves a room code and joins directly.
 - **Haptics and keep-awake:** used only in phases that require physical attention.
 - **Audio:** organized into shared presentation hooks and game-specific controllers.
+- **3D rendering and physics:** Boom Cup renders a native React Three Fiber scene and advances a device-local Cannon-es simulation.
+
+## Boom Cup architecture
+
+Boom Cup adds a local real-time simulation without turning the network into a physics transport.
+
+~~~mermaid
+flowchart LR
+    Gesture[Local swipe gesture] --> Physics[Cannon-es simulation]
+    Physics --> Render[React Three Fiber scene]
+    Physics -->|validated make only| Intent[Shot-made intent]
+    Intent --> Host[Host reducer]
+    Host --> Snapshot[Canonical cup and holder snapshot]
+    Snapshot --> Devices[All room devices]
+~~~
+
+The 3D scene owns ball position, velocity, collision response, shadows, and animation. Those values are never broadcast. A successful local shot produces a compact typed intent containing the current round, cup, physical device owner, logical holder, and sequence. The host validates it and publishes the resulting canonical snapshot.
+
+Two physical phones remain stable for the round while logical ownership moves around the seating order. This separation prevents authentication identity from changing when a phone is physically handed to the next player.
 
 ## Separation of concerns
 
@@ -143,6 +162,6 @@ The weakest separation is inside the largest game screens, where orchestration a
 
 ## Build architecture
 
-The application uses Expo Development Builds for native capabilities and EAS for remote iOS builds. Production builds use remotely managed app versions with auto-increment. A postinstall verification/patch step protects a known iOS audio-session integration from reappearing in EAS builds.
+The application uses Expo Development Builds for native capabilities and EAS for remote iOS and Android builds. Production builds use remotely managed app versions with auto-increment. iOS artifacts are delivered through TestFlight, while Android production builds use the App Bundle workflow required by Google Play. A postinstall verification/patch step protects a known iOS audio-session integration from reappearing in EAS builds.
 
 The public case study intentionally excludes native identifiers, signing configuration, production environment values, backend policy code, and the full source tree.
