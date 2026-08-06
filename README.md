@@ -124,17 +124,6 @@ Read more:
 - [Testing and deployment](docs/testing-and-deployment.md)
 - [Privacy and security](docs/privacy-and-security.md)
 
-## Multiplayer Design
-
-CROWNED combines two synchronization models:
-
-1. **Persistent lobby state** — Room membership is stored in Postgres. Database-change notifications trigger a fresh player-list query.
-2. **Transient game state** — Short rounds exchange typed Supabase Realtime events containing participant snapshots, input submissions, deadlines, transitions, and results.
-
-Selected games estimate host/client clock offset and render from shared host timestamps rather than advancing independent local stopwatches. The most physically coordinated games also use Presence to detect important disconnects.
-
-Broadcast events are not a durable event log, so generic mid-round hydration after a long disconnect is a known limitation of the current MVP.
-
 ## Engineering Highlights
 
 ### Multi-device timing
@@ -181,25 +170,6 @@ The 3D simulation parameters, tuned scoring values, complete reducer, production
 | TestFlight | External beta | `https://testflight.apple.com/join/vnXxE2rn` |
 | Google Play | Release preparation | `Coming soon` |
 
-## Selected Code Samples
-
-The [samples](samples/) directory contains four small TypeScript examples derived from engineering patterns used in the private application:
-
-- [Clock synchronization and results](samples/clock-sync-and-results.ts)
-- [Motion gesture filtering](samples/motion-gesture-filter.ts)
-- [Serialized media-session coordination](samples/serialized-media-session.ts)
-- [Authoritative transition validation](samples/authoritative-transition-guard.ts)
-
-These are reduced educational examples, not production files. Product-specific identifiers, tuned values, backend contracts, and complete game rules have been removed or changed.
-
-Run the public sample checks:
-
-~~~bash
-npm install
-npm test
-npm run typecheck
-~~~
-
 ## Public Repository Structure
 
 ~~~text
@@ -225,7 +195,6 @@ Included:
 
 - Product screenshots
 - Architecture and engineering case studies
-- Sanitized TypeScript examples and tests
 - Testing, deployment, privacy, and security documentation
 
 Not included:
@@ -235,8 +204,6 @@ Not included:
 - Apple/EAS credentials and project identifiers
 - Proprietary audio and complete production assets
 - Private Git history, logs, user data, or beta-tester information
-
-The goal of this repository is to make the product and engineering decisions reviewable without publishing everything required to clone the application.
 
 ## Support and Privacy
 
