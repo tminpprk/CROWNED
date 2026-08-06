@@ -238,6 +238,11 @@ Not included:
 
 The goal of this repository is to make the product and engineering decisions reviewable without publishing everything required to clone the application.
 
+## Support and Privacy
+
+- Support: https://minnpprk.github.io/CROWNED/support/
+- Privacy Policy: https://minnpprk.github.io/CROWNED/privacy/
+
 ## Status
 
 **Six-game MVP complete · Boom Cup expansion complete · External TestFlight beta · Production source private**

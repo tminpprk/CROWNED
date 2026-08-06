@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy Policy for CROWNED: Party Games.">
+  <meta name="theme-color" content="#070914">
+  <title>CROWNED Privacy Policy</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <main id="main-content" class="site-shell">
+    <header class="page-header">
+      <a class="brand-link" href="../">CROWNED</a>
+      <p class="eyebrow">Legal</p>
+      <h1>CROWNED Privacy Policy</h1>
+      <p class="page-intro">This policy explains how CROWNED: Party Games processes information during multiplayer play and support interactions.</p>
+      <p class="updated-date">Last updated: August 6, 2026</p>
+    </header>
+
+    <div class="policy-layout">
+      <section class="policy-section" aria-labelledby="overview">
+        <h2 id="overview">1. Overview</h2>
+        <p>This Privacy Policy describes how CROWNED: Party Games processes information when users create rooms, join games, and participate in multiplayer sessions. It also covers information users choose to provide when contacting support.</p>
+      </section>
+
+      <section class="policy-section" aria-labelledby="information">
+        <h2 id="information">2. Information processed</h2>
+        <p>CROWNED processes the following categories to provide its documented features:</p>
+        <ul>
+          <li><strong>Player nickname:</strong> saved locally and used as a display name in multiplayer rooms.</li>
+          <li><strong>Anonymous user identifier:</strong> created or restored through anonymous authentication so a player can use rooms without registering a traditional account.</li>
+          <li><strong>Room information:</strong> a room identifier or six-character room code, host identity, room lifecycle status, and player membership.</li>
+          <li><strong>Multiplayer game state:</strong> room-scoped events such as participant snapshots, round identifiers, timestamps, input submissions, phase transitions, capability or readiness state, and results required to coordinate play.</li>
+          <li><strong>Local preferences:</strong> nickname, volume, and vibration preferences stored on the device.</li>
+          <li><strong>Support communications:</strong> the email address, message, and attachments a user voluntarily sends when requesting support.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" aria-labelledby="permissions">
+        <h2 id="permissions">3. Device permissions</h2>
+
+        <div class="subsection">
+          <h3>Camera</h3>
+          <p>Camera access is used to scan room QR codes and resolve the room code needed to join. The published implementation description does not identify camera images as multiplayer data and states that the scanner is not intended to record video or audio. The production scanner implementation and native permission configuration are not present in the public repository, so this policy does not make a more specific claim about temporary camera-frame processing.</p>
+        </div>
+
+        <div class="subsection">
+          <h3>Microphone</h3>
+          <p>Microphone access is used during voice-based gameplay to estimate pitch. The published implementation description states that microphone input is processed on the device into bounded pitch observations and a compact summary. Those numerical observations and the summary may be transmitted for shared visualization and gameplay; raw microphone audio is not described as multiplayer state. The public repository does not contain the production audio implementation, so no broader claim is made about platform or service diagnostic metadata.</p>
+        </div>
+
+        <div class="subsection">
+          <h3>Motion sensors</h3>
+          <p>Motion sensor access is used for movement-based gameplay. The documented architecture filters orientation and acceleration on the device before emitting a gameplay claim. It does not describe transmitting a continuous stream of raw motion readings. The production sensor implementation and native configuration are not included in the public repository.</p>
+        </div>
+      </section>
+
+      <section class="policy-section" aria-labelledby="uses">
+        <h2 id="uses">4. How information is used</h2>
+        <p>The information described above is used to:</p>
+        <ul>
+          <li>Create, join, manage, and close multiplayer rooms.</li>
+          <li>Synchronize players, game selection, round timing, input, transitions, and results.</li>
+          <li>Operate camera-, microphone-, motion-, touch-, and device-based gameplay.</li>
+          <li>Validate multiplayer events, reduce stale or invalid actions, and debug technical problems.</li>
+          <li>Respond to support questions, bug reports, feedback, and privacy requests.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section" aria-labelledby="providers">
+        <h2 id="providers">5. Service providers</h2>
+        <p>CROWNED uses Supabase as infrastructure for anonymous authentication, Postgres database storage, and real-time multiplayer synchronization. Supabase processes information on behalf of the service as needed to provide those functions. Support emails are also processed through the email services used by the sender and developer.</p>
+      </section>
+
+      <section class="policy-section" aria-labelledby="advertising">
+        <h2 id="advertising">6. Advertising and selling data</h2>
+        <p>The public dependency manifest and published sample code do not contain advertising, analytics, crash-reporting, or tracking SDKs, and the project materials do not describe selling information or using it for targeted advertising. Because the production application source, native configuration, and production dependency manifest are not included in the public repository, this repository audit cannot independently verify every component of the distributed app. This policy will be updated if these practices change.</p>
+      </section>
+
+      <section class="policy-section" aria-labelledby="retention">
+        <h2 id="retention">7. Data retention</h2>
+        <p>Room and player membership records are stored in the backend. A participant leaving removes that player’s room membership, and a host leaving closes the room, but the public implementation does not establish an exact automatic deletion schedule for room records or anonymous authentication accounts. Multiplayer broadcast events are described as transient and are not used as a durable event log.</p>
+        <p>Local preferences may remain on the device until they are changed or the app’s local data is removed. Support emails may be retained as needed to respond, maintain the support correspondence, and meet applicable obligations. No fixed support-email retention period is promised.</p>
+      </section>
+
+      <section class="policy-section" aria-labelledby="security">
+        <h2 id="security">8. Security</h2>
+        <p>Reasonable technical and organizational safeguards are used to protect information, including authenticated room operations and validation of multiplayer event context. However, no method of electronic transmission or storage is completely secure, and perfect security cannot be guaranteed.</p>
+      </section>
+
+      <section class="policy-section" aria-labelledby="children">
+        <h2 id="children">9. Children’s privacy</h2>
+        <p>CROWNED is intended for mature social party entertainment and is not designed for children. If you believe a child has provided information through the service, contact the developer so the concern can be reviewed and appropriate action can be taken.</p>
+      </section>
+
+      <section class="policy-section" aria-labelledby="international">
+        <h2 id="international">10. International processing</h2>
+        <p>Service providers may process information in countries other than the user’s country where applicable. Privacy and data-protection rules may differ between jurisdictions.</p>
+      </section>
+
+      <section class="policy-section" aria-labelledby="choices">
+        <h2 id="choices">11. User choices and requests</h2>
+        <p>You may contact <a href="mailto:tminnpprk@gmail.com">tminnpprk@gmail.com</a> with privacy questions or to request access, correction, or deletion where applicable. Include enough information to identify the relevant support correspondence, anonymous account, or room activity, but never send passwords, authentication tokens, private keys, or other sensitive information.</p>
+      </section>
+
+      <section class="policy-section" aria-labelledby="changes">
+        <h2 id="changes">12. Changes to this policy</h2>
+        <p>This Privacy Policy may be updated to reflect changes to CROWNED, its service providers, or applicable requirements. The revised “Last updated” date will be shown at the top of this page.</p>
+      </section>
+
+      <section class="policy-section" aria-labelledby="contact">
+        <h2 id="contact">13. Contact</h2>
+        <p><strong>Developer:</strong> Minjae Park<br><strong>Email:</strong> <a href="mailto:tminnpprk@gmail.com">tminnpprk@gmail.com</a></p>
+      </section>
+
+      <section class="policy-section" aria-labelledby="responsible-play">
+        <h2 id="responsible-play">14. Responsible-play note</h2>
+        <p>CROWNED is intended for social party entertainment.<br>Alcohol is not required.<br>Please follow the laws and legal drinking-age requirements in your region.</p>
+      </section>
+    </div>
+
+    <nav class="page-nav" aria-label="CROWNED pages">
+      <a href="../">← Back to CROWNED home</a>
+      <a href="../support/">Get Support</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Minjae Park · CROWNED: Party Games</p>
+  </footer>
+</body>
+</html>
