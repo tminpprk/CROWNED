@@ -200,6 +200,10 @@ h3 {
   font-size: clamp(1.05rem, 2vw, 1.25rem);
 }
 
+.hero-copy-secondary {
+  margin-top: 0.65rem;
+}
+
 .button-row {
   display: flex;
   flex-wrap: wrap;
@@ -266,6 +270,35 @@ h3 {
 .responsible-icon {
   flex: 0 0 auto;
   color: var(--gold);
+}
+
+.product-preview,
+.landing-content {
+  width: min(100%, 52rem);
+}
+
+.product-preview {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.game-grid article {
+  padding: 1rem;
+  border: 1px solid rgba(142, 237, 255, 0.12);
+  border-radius: 0.75rem;
+  background: rgba(7, 9, 20, 0.35);
+}
+
+.game-grid p {
+  margin-bottom: 0;
 }
 
 .page-header {
@@ -487,6 +520,10 @@ li::marker {
   }
 
   .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .game-grid {
     grid-template-columns: 1fr;
   }
 }

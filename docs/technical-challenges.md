@@ -207,7 +207,7 @@ Audio policy tests inspect route eligibility, dedupe, loading behavior, cleanup,
 
 ### Context
 
-Boom Cup adds a gesture-driven 3D ball-and-cup interaction to the same room system used by the original six-game MVP. Two physical phones act as persistent cup devices while their logical holders move around a real seating circle.
+Ping Pong GO! adds a gesture-driven 3D ball-and-target interaction to the same room system used by the original six-game MVP. Two physical phones act as persistent target devices while their logical holders move around a real seating circle.
 
 ### Why it was difficult
 
@@ -228,8 +228,8 @@ A responsive 3D throw needs frame-by-frame simulation and immediate touch feedba
 - Convert normalized swipe distance and velocity into bounded launch vectors.
 - Detect a descending mouth-plane crossing locally, with constrained mobile-friendly scoring assistance.
 - Send only a typed shot-made intent after a local success.
-- Let the host validate round, cup, physical owner, logical holder, state version, event identity, and shot sequence.
-- Keep Cup A and Cup B bound to their original authenticated devices while advancing logical holders through the circular seat order.
+- Let the host validate round, target, physical owner, logical holder, state version, event identity, and shot sequence.
+- Keep Target A and Target B bound to their original authenticated devices while advancing logical holders through the circular seat order.
 - Batch valid near-simultaneous successes before resolving catch state.
 
 ### Trade-offs
@@ -241,7 +241,7 @@ The host validates the multiplayer transition, but the active client still repor
 - Pure tests cover gesture normalization, launch bounds, score-plane crossing, front/rear boundaries, duplicate scoring, and deterministic reset behavior.
 - Controller tests cover world reuse, collision handling, one active shot, timer cancellation, round changes, and disposal.
 - Multiplayer tests cover stable physical ownership, logical handoff, simultaneous success, catch resolution, duplicate events, and disconnect pause behavior.
-- Physical-device testing verifies touch coverage, perceived depth, cup readability, and performance on both platforms.
+- Physical-device testing verifies touch coverage, perceived depth, target readability, and performance on both platforms.
 
 ### Current limitations
 

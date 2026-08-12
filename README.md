@@ -1,14 +1,20 @@
 # CROWNED
 
-CROWNED is a real-time multiplayer mobile party game that turns physical and social activities into interactive experiences across a group of phones.
+CROWNED is a real-time multiplayer party game inspired by Korean party culture. Each player joins from their own phone and plays together in the same room.
 
-One player hosts a temporary room, friends join with a code or QR scan, and the group launches one of seven game experiences. Depending on the game, phones become tap controllers, motion sensors, microphones, voting devices, synchronized light surfaces, 3D skill-game controllers, or a physical object shared by the group.
+**Korean party culture, brought to life across everyone’s phones.**
 
-The original six-game MVP is complete and the iOS build has been distributed through TestFlight for external beta testing. Version 1.1.0 extends that foundation with Boom Cup, a real-time two-phone relay built around a native 3D physics scene.
+One player hosts a temporary room, friends join with a code or QR scan, and the group launches one of seven game experiences. Depending on the game, phones become tap controllers, motion sensors, microphones, voting devices, synchronized light surfaces, 3D skill-game controllers, or a physical object shared by the group. Game starts, countdowns, progress, and results stay connected in real time.
+
+**Create a room. Invite your friends. Play together.**
+
+In CROWNED, the losing or selected player is revealed as `<PLAYER NAME> GOT CROWNED`. **LOSER GETS CROWNED.**
+
+The original six-game MVP is complete and the iOS build has been distributed through TestFlight for external beta testing. Version 1.1.0 extends that foundation with Ping Pong GO!, a real-time two-phone relay built around a native 3D physics scene.
 
 ## Preview
 
-![CROWNED app screens](docs/images/crowned-preview.png)
+![Five phones playing CROWNED together, including the Ping Pong GO! arcade target](docs/images/crowned-preview.png)
 
 ## What CROWNED Does
 
@@ -57,7 +63,7 @@ The current MVP uses anonymous Supabase sessions, so players do not need to regi
 
 ## Game Experiences
 
-The initial MVP shipped with six games. Version 1.1.0 adds Boom Cup as the first post-MVP game expansion.
+The initial MVP shipped with six games. Version 1.1.0 adds Ping Pong GO! as the first post-MVP game expansion.
 
 | Game | Interaction | Recommended group | Experience |
 | --- | --- | ---: | --- |
@@ -67,7 +73,7 @@ The initial MVP shipped with six games. Version 1.1.0 adds Boom Cup as the first
 | **Noonchi Game** | Motion sensor | 3+ | Players raise their phones to claim a number without colliding with another player. |
 | **Cleopatra** | Microphone + pitch | 3+ | Players take turns producing a higher pitch while every device sees the live contour. |
 | **Hot Potato** | Physical host-phone handoff | 3+ | The host phone acts as the potato bomb and is passed physically while participant phones track the current holder. |
-| **Boom Cup** | 3D physics + two-phone relay | 4+ | Two selected phones race around a host-arranged seating circle. Players make a gesture-driven 3D shot, pass the phone to the next person, and try to catch the other cup. |
+| **Ping Pong GO!** | 3D physics + two-phone relay | 4+ | Flick the ball into the target, land it, and pass the phone before the other phone catches up. |
 
 APT is positioned as CROWNED's signature physical game. Instead of representing an apartment only on screen, the phones themselves become the floors.
 
@@ -148,15 +154,15 @@ Repeated microphone turns exposed an interaction between recording teardown and 
 
 ### Local 3D physics with multiplayer authority
 
-Boom Cup keeps high-frequency ball simulation, collision response, and rendering on the active device while the room exchanges only validated gameplay outcomes and canonical holder state. Two stable physical devices represent Cup A and Cup B, but their logical holders move around a host-arranged seating circle. This keeps animation responsive without broadcasting physics frames and lets the host validate shot, handoff, sequence, and catch transitions.
+Ping Pong GO! keeps high-frequency ball simulation, collision response, and rendering on the active device while the room exchanges only validated gameplay outcomes and canonical holder state. Two stable physical devices represent Target A and Target B, but their logical holders move around a host-arranged seating circle. This keeps animation responsive without broadcasting physics frames and lets the host validate shot, handoff, sequence, and catch transitions.
 
 ## What's New in Version 1.1.0
 
-- **Boom Cup:** a seventh game experience and the first post-MVP expansion
+- **Ping Pong GO!:** a seventh game experience and the first post-MVP expansion
 - **Real 3D playfield:** native React Three Fiber rendering backed by Cannon-es physics
 - **Physical seating setup:** a randomized circular pass order that the host can rearrange by dragging player cards
-- **Two-phone relay:** the host phone and one selected participant phone act as persistent Cup A and Cup B devices
-- **Authoritative catch resolution:** successful shots advance logical holders; reaching the other cup's holder produces the CROWNED result
+- **Two-phone relay:** the host phone and one selected participant phone act as persistent Target A and Target B devices
+- **Authoritative catch resolution:** successful shots advance logical holders; reaching the other target’s holder produces the CROWNED result
 - **Lifecycle-aware audio:** synchronized intro and countdown cues, an active-round music loop, and clean result-phase shutdown
 - **Cross-platform release preparation:** iOS 1.1.0 delivery and the first Google Play production workflow are being prepared
 
@@ -212,4 +218,4 @@ Not included:
 
 ## Status
 
-**Six-game MVP complete · Boom Cup expansion complete · External TestFlight beta · Production source private**
+**Six-game MVP complete · Ping Pong GO! expansion complete · External TestFlight beta · Production source private**

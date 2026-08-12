@@ -20,7 +20,7 @@ The private production repository uses strict TypeScript, Expo ESLint, and targe
 - Noonchi orientation and motion filtering,
 - Cleopatra PCM conversion, pitch analysis, and audio-session transitions,
 - audio eligibility, deduplication, retry, and cleanup,
-- Boom Cup gesture mapping, 3D score detection, physics lifecycle, authoritative relay transitions, and disconnect handling,
+- Ping Pong GO! gesture mapping, 3D score detection, physics lifecycle, authoritative relay transitions, and disconnect handling,
 - QR joining and confirmed navigation exits.
 
 The public repository contains smaller tests for the four sanitized TypeScript samples. They verify the engineering ideas without publishing the complete production implementation.
@@ -49,7 +49,7 @@ The most important manual scenarios include:
 - lobby audio recovery after microphone capture,
 - APT floor alignment, dropped-frame recovery, and disconnect behavior,
 - Hot Potato host loss, rapid taps, background/resume, and spectator consistency.
-- Boom Cup circular seating setup, both active-phone roles, 3D throwing, physical handoff, simultaneous successes, catch resolution, and iOS/Android touch behavior.
+- Ping Pong GO! circular seating setup, both active-phone roles, 3D throwing, physical handoff, simultaneous successes, catch resolution, and iOS/Android touch behavior.
 
 Physical testing remains part of beta acceptance because simulator behavior is not representative for microphone routing, motion sensing, haptics, or multi-phone physical interaction.
 
@@ -83,14 +83,14 @@ Signing certificates, provisioning profiles, Apple credentials, App Store Connec
 
 The feature-complete MVP has been distributed to external testers through TestFlight.
 
-Version 1.1.0 adds Boom Cup and is being prepared as the next iOS build. Android production delivery is also being prepared for its first Google Play release; this document does not claim that the app is already publicly available on either store.
+Version 1.1.0 adds Ping Pong GO! and is being prepared as the next iOS build. Android production delivery is also being prepared for its first Google Play release; this document does not claim that the app is already publicly available on either store.
 
 CROWNED is not described as publicly available on the App Store. A public beta or App Store link should only be added after the distribution status and intended audience are confirmed.
 
 ## Release Considerations
 
 - Repeat multi-device tests after Realtime, navigation, sensor, or audio changes.
-- Repeat Boom Cup's 3D interaction checks on both iOS and Android physical devices after Expo GL, Three.js, React Three Fiber, or physics changes.
+- Repeat Ping Pong GO!'s 3D interaction checks on both iOS and Android physical devices after Expo GL, Three.js, React Three Fiber, or physics changes.
 - Recheck the version-sensitive iOS audio integration after dependency upgrades.
 - Keep production environment and signing configuration outside public source.
 - Review screenshots and logs for room codes, user identifiers, and account details.

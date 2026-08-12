@@ -45,18 +45,18 @@ The host sends a room-scoped selection event containing the game identity, room 
 
 The host then enters the selected route. For an intro-sensitive game, the selection includes a shared future start timestamp so all devices schedule the same opening cue.
 
-## Boom Cup relay model
+## Ping Pong GO! relay model
 
-Boom Cup uses two stable physical devices and a room-wide logical pass order.
+Ping Pong GO! uses two stable physical devices and a room-wide logical pass order.
 
 1. The host arranges players in a circular seating order and selects the second active phone.
-2. The host phone becomes Cup A; the selected participant phone becomes Cup B.
+2. The host phone becomes Target A; the selected participant phone becomes Target B.
 3. Both physical device owners confirm readiness before the synchronized countdown.
 4. A successful local 3D shot sends a typed shot-made intent to the host.
-5. The host validates the round, state version, cup identity, physical device owner, logical holder, and shot sequence.
+5. The host validates the round, state version, target identity, physical device owner, logical holder, and shot sequence.
 6. The canonical holder advances to the next seat and the active device is physically passed to that player.
 7. The active device owner confirms the handoff before another shot is accepted.
-8. If one cup advances onto the other cup's current holder, that destination player is CROWNED.
+8. If one target advances onto the other target’s current holder, that destination player is CROWNED.
 
 Near-simultaneous valid shots are evaluated as a pair so two adjacent phones can advance without creating an order-dependent false catch. Ball coordinates and animation frames remain local to the two active devices.
 
@@ -113,7 +113,7 @@ Presence is used selectively:
 
 - **APT:** the host detects missing phones before the elevator starts and either stops the round or lets an already-running immutable plan finish with a warning.
 - **Hot Potato:** spectator devices detect host loss; the host uses online readiness before taking a round snapshot.
-- **Boom Cup:** both active device owners must be online and ready; losing an active device pauses the round rather than silently changing physical ownership.
+- **Ping Pong GO!:** both active device owners must be online and ready; losing an active device pauses the round rather than silently changing physical ownership.
 
 Other games display channel connection status but do not use Presence as a general membership or replay mechanism.
 
@@ -124,18 +124,18 @@ Verified behavior:
 - Lobby state can be reconstructed from Postgres after a reconnect or foreground return.
 - Realtime channels report reconnecting/offline states.
 - APT and Hot Potato react to important participant/host disconnects.
-- Boom Cup can request the current canonical snapshot when entering late and pauses when an active device disconnects.
+- Ping Pong GO! can request the current canonical snapshot when entering late and pauses when an active device disconnects.
 - Timed visuals derive from absolute timestamps, so short rendering delays can jump to the current state.
 - Host exits return all active-game clients to the lobby when the exit event is delivered.
 
 Known limitations:
 
 - Broadcast events are transient and active game state is not durably persisted.
-- There is no generic cross-game “give me the current round” hydration endpoint; Boom Cup implements a game-specific state request.
+- There is no generic cross-game “give me the current round” hydration endpoint; Ping Pong GO! implements a game-specific state request.
 - A device that misses the only round snapshot may not recover without a replay.
 - Host migration is not implemented; closing or losing the host ends room/round authority.
 - Delivery is best-effort application coordination, not a deterministic lockstep protocol.
 
 ## Why this model fits the MVP
 
-Party sessions are short, nearby, and host-led. A small persistent room model plus transient typed events reduced backend complexity while supporting distinct device interactions. Boom Cup demonstrates that the same room model can support a more explicit canonical snapshot and local 3D simulation without introducing a per-frame game server. The trade-off is still limited cross-game mid-round recovery, which should be revisited before claiming seamless network resilience.
+Party sessions are short, nearby, and host-led. A small persistent room model plus transient typed events reduced backend complexity while supporting distinct device interactions. Ping Pong GO! demonstrates that the same room model can support a more explicit canonical snapshot and local 3D simulation without introducing a per-frame game server. The trade-off is still limited cross-game mid-round recovery, which should be revisited before claiming seamless network resilience.

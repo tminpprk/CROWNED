@@ -58,7 +58,7 @@ Expo Router provides file-based routes for:
 - lobby,
 - game guide, profile, and settings,
 - game selection,
-- seven game routes: the original six-game MVP plus the Boom Cup expansion.
+- seven game routes: the original six-game MVP plus the Ping Pong GO! expansion.
 
 The root layout owns first-launch restoration, the animated splash, nickname gating, global settings, application music, status bar behavior, and native-stack configuration.
 
@@ -129,11 +129,11 @@ Some games give a participant a constrained command. For example, the highest AP
 - **Camera:** QR scan resolves a room code and joins directly.
 - **Haptics and keep-awake:** used only in phases that require physical attention.
 - **Audio:** organized into shared presentation hooks and game-specific controllers.
-- **3D rendering and physics:** Boom Cup renders a native React Three Fiber scene and advances a device-local Cannon-es simulation.
+- **3D rendering and physics:** Ping Pong GO! renders a native React Three Fiber scene and advances a device-local Cannon-es simulation.
 
-## Boom Cup architecture
+## Ping Pong GO! architecture
 
-Boom Cup adds a local real-time simulation without turning the network into a physics transport.
+Ping Pong GO! adds a local real-time simulation without turning the network into a physics transport.
 
 ~~~mermaid
 flowchart LR
@@ -141,11 +141,11 @@ flowchart LR
     Physics --> Render[React Three Fiber scene]
     Physics -->|validated make only| Intent[Shot-made intent]
     Intent --> Host[Host reducer]
-    Host --> Snapshot[Canonical cup and holder snapshot]
+    Host --> Snapshot[Canonical target and holder snapshot]
     Snapshot --> Devices[All room devices]
 ~~~
 
-The 3D scene owns ball position, velocity, collision response, shadows, and animation. Those values are never broadcast. A successful local shot produces a compact typed intent containing the current round, cup, physical device owner, logical holder, and sequence. The host validates it and publishes the resulting canonical snapshot.
+The 3D scene owns ball position, velocity, collision response, shadows, and animation. Those values are never broadcast. A successful local shot produces a compact typed intent containing the current round, target, physical device owner, logical holder, and sequence. The host validates it and publishes the resulting canonical snapshot.
 
 Two physical phones remain stable for the round while logical ownership moves around the seating order. This separation prevents authentication identity from changing when a phone is physically handed to the next player.
 

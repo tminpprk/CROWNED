@@ -1,0 +1,9 @@
+{
+  "name": "CROWNED — Multiplayer Party Games",
+  "short_name": "CROWNED",
+  "description": "A real-time multiplayer party game inspired by Korean party culture, played together across everyone’s phones.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#03040a",
+  "theme_color": "#070914"
+}

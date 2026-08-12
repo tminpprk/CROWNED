@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Public product and engineering case study for CROWNED.",
+  "description": "Public product and engineering case study for CROWNED, a real-time multiplayer party game inspired by Korean party culture.",
   "scripts": {
     "test": "node --experimental-strip-types samples/tests/run.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
