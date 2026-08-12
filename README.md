@@ -156,18 +156,6 @@ Repeated microphone turns exposed an interaction between recording teardown and 
 
 Ping Pong GO! keeps high-frequency ball simulation, collision response, and rendering on the active device while the room exchanges only validated gameplay outcomes and canonical holder state. Two stable physical devices represent Target A and Target B, but their logical holders move around a host-arranged seating circle. This keeps animation responsive without broadcasting physics frames and lets the host validate shot, handoff, sequence, and catch transitions.
 
-## What's New in Version 1.1.0
-
-- **Ping Pong GO!:** a seventh game experience and the first post-MVP expansion
-- **Real 3D playfield:** native React Three Fiber rendering backed by Cannon-es physics
-- **Physical seating setup:** a randomized circular pass order that the host can rearrange by dragging player cards
-- **Two-phone relay:** the host phone and one selected participant phone act as persistent Target A and Target B devices
-- **Authoritative catch resolution:** successful shots advance logical holders; reaching the other target’s holder produces the CROWNED result
-- **Lifecycle-aware audio:** synchronized intro and countdown cues, an active-round music loop, and clean result-phase shutdown
-- **Cross-platform release preparation:** iOS 1.1.0 delivery and the first Google Play production workflow are being prepared
-
-The 3D simulation parameters, tuned scoring values, complete reducer, production assets, and private multiplayer implementation remain outside this public repository.
-
 ## App Availability
 
 | Distribution | Status | Link |
